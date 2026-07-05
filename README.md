@@ -1,6 +1,6 @@
 # AI Claims Processing Platform — Frontend
 
-A production-grade **React 19 + TypeScript** single-page application for submitting, tracking, and reviewing insurance claims, backed by an AI-powered risk-analysis pipeline. This is the web client for the AI Claims Processing Platform microservices backend.
+A **React 19 + TypeScript** single-page application for submitting, tracking, and reviewing insurance claims, backed by an AI-powered risk-analysis pipeline. This is the web client for the AI Claims Processing Platform microservices backend.
 
 <p align="left">
   <img alt="React" src="https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white">
@@ -279,18 +279,6 @@ The provided [`docker-compose.yml`](docker-compose.yml) publishes the container 
 - `location /api/` → `proxy_pass http://api-gateway:8080`.
 - `location /` → `try_files … /index.html` (SPA routing).
 - Immutable 1-year caching for hashed static assets; gzip; `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, etc.
-
----
-
-## Troubleshooting
-
-| Symptom | Likely cause / fix |
-|---------|--------------------|
-| **Network Error / 401 loops on login** | Backend gateway not reachable at `VITE_API_BASE_URL`, or auth service down. Confirm `http://localhost:8080/actuator/health`. |
-| **CORS errors in dev** | Use the dev server (it proxies `/api`); don't point the browser directly at a different origin. |
-| **Requests hit the wrong API in Docker** | `VITE_API_BASE_URL` is inlined at **build** time — rebuild the image with the correct `--build-arg`. |
-| **`claims-network` not found** on `docker compose up` | Start the backend stack first (it creates the external network), or create it: `docker network create claims-network`. |
-| **Blank page after deploy** | Ensure Nginx SPA fallback is present (it is in `nginx.conf`) so deep links resolve to `index.html`. |
 
 ---
 
